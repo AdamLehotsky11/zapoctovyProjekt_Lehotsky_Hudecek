@@ -1,0 +1,99 @@
+Vytvoř prototyp webové aplikace dle následujících požadavků: 
+
+2. Katalog funkčních a nefunkčních požadavků
+2.1 Funkční požadavky !!!Nedávat duplikace přes spojky nebo / a
+
+ID	Požadavek	Vazba na TO-BE	Priorita
+REQ-F-01	Systém automaticky načte příchozí objednávku 	Service Task Import order automatically	M
+REQ-F-02	Systém při načtení objednávky nastaví její počáteční stav v IS	Service Task Import order automatically	M
+REQ-F-03	Systém určí typ objednávky podle požadované konfigurace	Exclusive Gateway Order type?	M
+REQ-F-04	Systém ověří aktuální skladovou zásobu komponent pro zakázkovou sestavu	Service Task Check stock	S
+REQ-F-05	Systém vyhodnotí dostatek komponent pro zahájení montáže	Exclusive Gateway Parts available?	M
+REQ-F-06	Systém odešle zákazníkovi zprávu o zpoždění při nedostatku dílů	Send Task Send info about unavailable parts	S
+REQ-F-07	Systém odešle dodavateli elektronickou objednávku chybějících dílů přes EDI	Send Task Order parts (EDI)	M
+REQ-F-08	Systém naváže pokračování procesu na přijetí zprávy o dodání dílů	Catch Event Wait for delivery	M
+REQ-F-09	Systém umožní skladníkovi zaevidovat příjem doručených dílů	User Task Receive parts	M
+REQ-F-10	Systém zobrazí skladníkovi podklady pro vychystání skladových dílů	User Task Pick parts	M
+REQ-F-11	Systém umožní zaevidovat předání vychystaných dílů montážnímu pracovišti	User Task Hand over parts to assembly	M
+REQ-F-12	Systém umožní souběžné spuštění hardwarové a softwarové přípravy sestavy	Parallel Gateway Parallel prep	M
+REQ-F-13	Systém zobrazí technikovi digitální pracovní postup pro sestavení PC	User Task Assemble PC (digital SOP)	M
+REQ-F-14	Systém automaticky připraví softwarový obraz operačního systému	User Task Assemble PC (digital SOP)	M
+REQ-F-15	Systém spustí automatizovanou diagnostiku sestaveného počítače	Service Task Run automated diagnostics	M
+REQ-F-16	Systém vyhodnotí výsledek diagnostického testu sestavy	Exclusive Gateway Diagnostics OK?	M
+REQ-F-17	Systém umožní uložit příčinu zjištěné závady při neúspěšném testu	User Task Log defect cause	S
+REQ-F-18	Systém umožní zaevidovat provedenou opravu počítačové sestavy	User Task Repair PC	S
+REQ-F-19	Systém odešle dopravci expediční údaje pro přípravu přepravy	Send Task Send shipment details	M
+REQ-F-20	Systém umožní skladníkovi potvrdit převzetí otestované sestavy	User Task Receive tested PC	M
+REQ-F-21	Systém umožní zaevidovat zabalení sestavy před expedicí	User Task Pack assembly	M
+REQ-F-22	Systém umožní zaevidovat fyzické předání zásilky dopravci	User Task Hand over to carrier	M
+REQ-F-23	Systém odešle zákazníkovi potvrzení o expedici objednávky	Send Task Confirm dispatch	S
+REQ-F-24	Systém vygeneruje elektronickou fakturu podle údajů objednávky	Service Task Generate e-invoice	M
+REQ-F-25	Systém odešle vystavenou elektronickou fakturu zákazníkovi	Send Task Send e-invoice	M
+REQ-F-26	Systém zaeviduje potvrzení o doručení zásilky od dopravce	Receive Task Get confirmation from delivery	M
+REQ-F-27	Systém umožní účetní zaevidovat přijatou platbu za objednávku	User Task Record payment	M
+REQ-F-28	Systém aktualizuje výsledný stav objednávky po zaevidování platby	Service Task Change order status	M
+
+2.2 Nefunkční požadavky
+JAK systém funguje (výkon, bezpečnost, dostupnost, použitelnost)
+3. Use Case
+3.0. UC UKAZKA: 
+•	Aktér/ři: Podívat se na bazény a lanes
+•	Vstupní podmínka:
+•	Hlavní scénář: Happy day podoba
+•	Alternativy: Alternativní scénář (např. jinak řešeno něco)
+•	Akceptační kritérium: 
+
+3.1. UC01: 
+•	Aktér/ři: Informační systém (IS)
+•	Vstupní podmínka: Zákazník odeslal objednávku a systém přijal událost Order received
+•	Hlavní scénář: 
+1.	Systém automaticky načte údaje objednávky (Import order automatically)
+2.	Systém nastaví počáteční stav zakázky v evidenci
+3.	Systém vyhodnotí typ objednávky (Order type?) jako zakázkovou sestavu (Custom build)
+4.	Systém ověří skladovou dostupnost komponent (Check stock)
+5.	Systém vyhodnotí, že díly jsou dostupné (Parts available? = Yes), a předá pokyn k vychystání (Pick parts)
+•	Alternativy: 
+o	3 -> (Hotová sestava skladem): Pokud jde o Pre-built in stock, systém přeskočí kontrolu dílů i montáž a přejde rovnou k přípravě expedice (Send shipment details).
+o	5 -> (Nedostatek dílů): Pokud díly nejsou skladem (No), systém odešle zákazníkovi informaci o zpoždění (Send info about unavailable parts), objedná díly přes EDI (Order parts (EDI)) a čeká na doručení (Wait for delivery).
+•	Akceptační kritérium: Objednávka je zaevidována se správným stavem a nasměrována do správné větve bez ručního přepisování dat.
+
+3.2. UC02: 
+•	Aktér: Montážní technik (Assembler) a Informační systém (IS)
+•	Vstupní podmínka: Skladník předal díly do montáže (Hand over parts to assembly) a proces vstoupil do souběžné přípravy (Parallel prep)
+•	Hlavní scénář:
+1.	Systém spustí souběžnou přípravu (Parallel prep)
+2.	Technik sestaví počítač podle digitálního postupu (Assemble PC (digital SOP)) a systém souběžně připraví operační systém (Prepare OS)
+3.	Po dokončení obou větví systém spustí automatizovanou diagnostiku (Run automated diagnostics)
+4.	Systém vyhodnotí test jako úspěšný (Diagnostics OK? = Yes) a předá tok k odeslání expedičních údajů (Send shipment details)
+•	Alternativy:
+o	4 -> (Diagnostika odhalila závadu): Při výsledku No se zapíše příčina závady (Log defect cause), technik provede opravu (Repair PC) a sestava se vrátí k opakované diagnostice (Run automated diagnostics).
+•	Akceptační kritérium: Sestava projde úspěšnou automatizovanou diagnostikou a systém předá podklady k expedici; případná vada má uloženou příčinu a záznam o opravě
+3.3. UC03: 
+•	Aktér: Skladník (Warehouse Worker), Účetní (Accountant) a Informační systém (IS)
+•	Vstupní podmínka: Sestava je připravena k expedici (po úspěšné diagnostice nebo jako hotová sestava skladem)
+•	Hlavní scénář:
+1.	Systém odešle dopravci expediční údaje (Send shipment details)
+2.	Skladník převezme otestované PC (Receive tested PC), zabalí sestavu (Pack assembly) a předá ji dopravci (Hand over to carrier)
+3.	Systém odešle zákazníkovi potvrzení o expedici (Confirm dispatch)
+4.	Systém vygeneruje elektronickou fakturu (Generate e-invoice) a odešle ji zákazníkovi (Send e-invoice)
+5.	Účetní přijme potvrzení o doručení (Get confirmation from delivery), zaeviduje platbu (Record payment) a systém změní stav objednávky (Change order status) na dokončenou (Order completed)
+•	Alternativy:
+o	5 -> (Chybějící platba nebo nepotvrzené doručení): Dokud není potvrzeno doručení a zaevidována úhrada, objednávka zůstává v rozpracovaném stavu a nedostane finální stav dokončení
+•	Akceptační kritérium: Zásilka je předána dopravci, faktura odeslána, platba zaevidována a zakázka je v koncovém stavu Order completed
+
+4. Datové entity
+Přehled datových entit a jejich atributů
+Např zapsání na předmět – co o má za vhodné atributy – co se tam nachází (přehled literatury) atd …. My spojit s naším tématem v základní podobě, ale stále zpracování hrajeroli
+Objednávka 
+•	(Order): order_id, customer_id, order_type (Custom build / Pre-built in stock), status, created_at
+Skladová položka / díl 
+•	(Part): part_id, sku, name, stock_quantity, min_stock_level
+Dodavatelská objednávka
+•	(SupplierOrder): supplier_order_id, supplier_id, edi_reference, ordered_at, delivery_confirmed_at
+Počítačová sestava
+•	(PCAssembly): assembly_id, order_id, sop_version, os_image_id, assembled_at, packed_at
+Diagnostický záznam
+•	(DiagnosticLog): diagnostic_id, assembly_id, run_at, result_ok, defect_cause, repaired_at
+Zásilka a faktura
+•	(ShipmentAndInvoice): shipment_id, order_id, carrier_id, dispatched_at, delivered_at, invoice_number, paid_at
+

@@ -1,0 +1,157 @@
+.workflow-table .table-head, .workflow-table .table-row { grid-template-columns: 1.05fr .95fr .8fr 1.1fr minmax(190px, 1.25fr); }
+.workflow-table .table-row { min-height: 76px; }
+.workflow-table .table-row > div:first-child strong { font-size: 11px; }
+.workflow-table .table-row > div:first-child small { font-size: 9px; }
+.order-action-cell { min-width: 0; }
+.workflow-action { min-height: 30px; border: 1px solid #dfe5ec; border-radius: 6px; background: #fff; color: #43536b; display: inline-flex; align-items: center; justify-content: space-between; gap: 7px; padding: 5px 8px; font-size: 10px; font-weight: 700; text-align: left; }
+.workflow-action:hover { border-color: #7d89d8; color: #4f5dbb; background: #f8f9ff; }
+.action-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.action-stack small, .missing-parts { color: #ad7547; font-size: 8px; line-height: 1.4; }
+.missing-parts { display: block; margin-top: 5px; }
+.complete-label { display: inline-flex; align-items: center; gap: 5px; color: #55866f; font-size: 10px; font-weight: 700; }
+.empty-state { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #8993a3; text-align: center; }
+.empty-state strong { color: #38465b; font-size: 12px; }
+.empty-state span { font-size: 10px; }
+.section-count { color: #758096; font-size: 10px; font-weight: 700; }
+.overview-stock { margin: 14px 0; }
+.stock-view { margin-bottom: 14px; }
+.stock-low b { color: #c26e50; }
+.module-note { margin: 12px 18px 16px; display: flex; align-items: center; gap: 7px; color: #8b755c; font-size: 10px; }
+.form-hint { margin: 13px 0 0; color: #8993a3; font-size: 10px; line-height: 1.5; }
+.defect-summary { display: flex; align-items: flex-start; gap: 8px; padding: 10px; border-radius: 6px; background: #fff5ea; color: #a76e3f; font-size: 11px; }
+.pipeline-step { border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; }
+.pipeline-step:hover strong { color: #5967cb; }
+@media (max-width: 1100px) {
+	.workflow-table .table-head, .workflow-table .table-row { grid-template-columns: 1fr 1fr minmax(180px, 1.2fr); }
+	.workflow-table .table-head span:nth-child(3), .workflow-table .table-row > :nth-child(3), .workflow-table .table-head span:nth-child(4), .workflow-table .table-row > :nth-child(4) { display: none; }
+}
+@media (max-width: 760px) {
+	.workflow-table .table-row { grid-template-columns: minmax(0, 1fr) minmax(132px, .8fr); gap: 6px; padding: 10px 12px; }
+	.workflow-table .table-row > :nth-child(2) { display: none; }
+	.workflow-table .table-head { display: none; }
+	.workflow-action { max-width: 100%; font-size: 9px; }
+	.overview-stock .stock-row { margin: 0 12px; }
+	.modal { max-height: calc(100vh - 28px); overflow: auto; }
+	.page-heading { gap: 12px; }
+	.page-heading .primary { flex: 0 0 auto; padding: 0 9px; }
+}
+
+.nav-entry { width: 100%; }
+.sidebar nav { min-width: 0; }
+.sidebar .nav-item { font-size: 13px; }
+.metrics article { min-width: 0; }
+.metrics p { font-size: 12px; }
+.metrics small { font-size: 10px; }
+.panel-head h2 { font-size: 14px; }
+.panel-head p { font-size: 10px; }
+.workflow-table .table-head, .workflow-table .table-row { grid-template-columns: minmax(145px, 1.05fr) minmax(125px, .95fr) minmax(105px, .8fr) minmax(150px, 1.1fr) minmax(185px, 1.25fr); }
+.workflow-table .table-row { min-height: 84px; font-size: 11px; }
+.workflow-table .table-row strong { font-size: 11px; }
+.workflow-table .table-row small { font-size: 9px; }
+.workflow-table .table-head { font-size: 10px; }
+.status { min-height: 27px; height: auto; font-size: 10px; }
+.workflow-action { font-size: 11px; min-height: 34px; }
+.action-stack small, .missing-parts { font-size: 9px; }
+.stock-row { min-height: 58px; height: auto; }
+.stock-row strong { font-size: 11px; }
+.stock-row small { font-size: 9px; }
+.stock-count { font-size: 11px; }
+.stock-count small { font-size: 9px; }
+.activity-list strong { font-size: 11px; }
+.activity-list small { font-size: 9px; }
+.fountain-art { width: 100%; height: 150px; margin: 15px auto 0; display: grid; place-items: center; overflow: hidden; }
+.fountain-art svg { width: min(100%, 190px); height: 150px; overflow: visible; filter: drop-shadow(0 0 5px rgba(32, 246, 232, .24)); }
+.fountain-arc, .fountain-water, .fountain-bowl, .fountain-stem, .fountain-basin, .fountain-ripple { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fountain-arc { stroke-width: 2; animation: fountain-pulse 2.8s ease-in-out infinite alternate; }
+.fountain-arc-cyan, .fountain-water, .fountain-basin, .fountain-ripple { stroke: #36f6e2; filter: drop-shadow(0 0 5px #00e9db); }
+.fountain-arc-pink, .fountain-stem { stroke: #ff55d5; filter: drop-shadow(0 0 5px #ff39ce); }
+.fountain-water { stroke-width: 1.6; stroke-dasharray: 4 5; animation: fountain-flow 1.1s linear infinite; }
+.fountain-bowl, .fountain-basin { fill: rgba(31, 246, 227, .07); stroke-width: 2.4; }
+.fountain-stem { fill: rgba(255, 68, 208, .08); stroke-width: 1.8; }
+.fountain-ripple { stroke-width: 1.2; opacity: .8; }
+.fountain-drop { fill: #fff36b; filter: drop-shadow(0 0 4px #ffe65c); animation: fountain-drop 1.8s ease-in-out infinite; }
+.drop-two { animation-delay: .6s; }
+.drop-three { animation-delay: 1.1s; }
+@keyframes fountain-pulse { from { opacity: .66; } to { opacity: 1; } }
+@keyframes fountain-flow { to { stroke-dashoffset: -18; } }
+@keyframes fountain-drop { 0%, 100% { opacity: .25; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-2px); } }
+.invoice-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.invoice-metrics article { min-height: 100px; border: 1px solid #e8ebef; border-radius: 8px; background: #fff; padding: 16px; display: flex; align-items: center; gap: 12px; }
+.invoice-metric-icon { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 8px; }
+.invoice-metric-icon.issued { color: #387c9c; background: #e8f7fb; }
+.invoice-metric-icon.due { color: #bd6948; background: #fff0e8; }
+.invoice-metric-icon.paid { color: #45856c; background: #e9f7ee; }
+.invoice-metrics article div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.invoice-metrics small, .invoice-metrics article div > span { color: #778398; font-size: 10px; }
+.invoice-metrics strong { color: #26364b; font-size: 19px; line-height: 1.2; }
+.invoice-panel { overflow: hidden; }
+.invoice-list { width: 100%; }
+.invoice-list-head, .invoice-row { display: grid; grid-template-columns: minmax(145px, 1.1fr) minmax(125px, 1fr) minmax(115px, .95fr) minmax(95px, .8fr) minmax(130px, 1fr) minmax(140px, 1.1fr); align-items: center; gap: 12px; padding: 12px 18px; }
+.invoice-list-head { min-height: 38px; background: #f8fafc; border-bottom: 1px solid #e8edf2; color: #758196; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.invoice-row { min-height: 74px; border-bottom: 1px solid #edf0f3; font-size: 11px; }
+.invoice-row:last-child { border-bottom: 0; }
+.invoice-reference strong, .invoice-reference small, .invoice-customer strong, .invoice-customer small, .invoice-dates span, .invoice-dates small, .invoice-statuses small { display: block; }
+.invoice-reference strong, .invoice-customer strong { color: #34445a; font-size: 11px; }
+.invoice-reference small, .invoice-customer small, .invoice-dates small, .invoice-statuses small { margin-top: 4px; color: #758196; font-size: 10px; }
+.invoice-dates span { color: #526178; }
+.invoice-amount { white-space: nowrap; color: #27374c; font-size: 11px; }
+.invoice-state { display: inline-flex; min-height: 24px; align-items: center; width: fit-content; padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.invoice-state.paid { color: #3c7c62; background: #e9f7ef; }
+.invoice-state.pending { color: #a76e3f; background: #fff4e8; }
+.invoice-state.overdue { color: #a83d50; background: #fff0f1; }
+.invoice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.invoice-action { min-height: 30px; border: 1px solid #cfdae6; border-radius: 5px; background: #fff; padding: 5px 8px; color: #376b82; font-size: 9px; font-weight: 700; }
+.invoice-action:hover { border-color: #34bdb1; background: #f1fffd; }
+.invoice-action.secondary-action { color: #6a7485; }
+@media (max-width: 1100px) {
+	.fountain-art { display: none; }
+	.invoice-list-head { display: none; }
+	.invoice-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px; padding: 14px 16px; }
+	.invoice-reference { grid-column: 1; grid-row: 1; }
+	.invoice-customer { grid-column: 2; grid-row: 1; }
+	.invoice-dates { grid-column: 1; grid-row: 2; }
+	.invoice-amount { grid-column: 2; grid-row: 2; }
+	.invoice-statuses { grid-column: 1; grid-row: 3; }
+	.invoice-actions { grid-column: 2; grid-row: 3; }
+}
+@media (max-width: 760px) {
+	.sidebar { height: 66px; padding: 5px 6px; }
+	.sidebar nav { display: flex; align-items: stretch; gap: 2px; width: 100%; height: 56px; margin: 0; overflow-x: auto; scrollbar-width: none; }
+	.sidebar nav::-webkit-scrollbar { display: none; }
+	.nav-entry { flex: 1 0 0; min-width: 46px; width: auto; }
+	.sidebar .nav-item { width: 100%; min-width: 0; height: 54px; margin: 0; padding: 4px 1px; flex-direction: column; justify-content: center; gap: 3px; border-radius: 6px; font-size: 8px; }
+	.sidebar .nav-item svg { width: 17px; height: 17px; flex: 0 0 auto; }
+	.sidebar .nav-item span { display: block; max-width: 100%; overflow: hidden; font-size: 8px; line-height: 10px; white-space: nowrap; text-overflow: clip; }
+	.sidebar .nav-item b, .nav-label, .fountain-art { display: none; }
+	.metrics { gap: 8px; }
+	.metrics article { min-height: 96px; gap: 8px; padding: 10px; }
+	.metric-icon { width: 32px; height: 32px; }
+	.metrics p { font-size: 10px; }
+	.metrics h2 { font-size: 20px; }
+	.metrics small { font-size: 8px; line-height: 1.35; }
+	.workflow-table .table-head { display: none; }
+	.workflow-table .table-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 8px 10px; padding: 12px; }
+	.workflow-table .table-row > :nth-child(2) { display: flex; grid-column: 1; grid-row: 2; }
+	.workflow-table .table-row > :nth-child(3) { display: none; }
+	.workflow-table .table-row > :nth-child(4) { display: block; grid-column: 2; grid-row: 1; }
+	.workflow-table .table-row > :nth-child(5) { grid-column: 1 / -1; grid-row: 3; }
+	.workflow-table .status { max-width: 100%; padding: 4px 7px; font-size: 9px; }
+	.workflow-action { min-height: 36px; font-size: 10px; }
+	.action-stack { width: 100%; }
+	.action-stack small { font-size: 8px; }
+	.invoice-metrics { gap: 7px; }
+	.invoice-metrics article { min-height: 105px; padding: 9px 7px; flex-direction: column; align-items: flex-start; gap: 5px; }
+	.invoice-metric-icon { width: 28px; height: 28px; }
+	.invoice-metric-icon svg { width: 15px; height: 15px; }
+	.invoice-metrics small, .invoice-metrics article div > span { font-size: 9px; line-height: 1.3; }
+	.invoice-metrics strong { font-size: 15px; }
+	.invoice-row { gap: 10px 8px; padding: 12px 10px; }
+	.invoice-reference strong, .invoice-customer strong { font-size: 10px; overflow-wrap: anywhere; }
+	.invoice-reference small, .invoice-customer small, .invoice-dates small, .invoice-statuses small { font-size: 9px; }
+	.invoice-amount { font-size: 11px; }
+	.invoice-state { padding: 4px 6px; font-size: 9px; }
+	.invoice-actions { gap: 4px; }
+	.invoice-action { padding: 5px 6px; font-size: 9px; }
+	.panel-head { padding-right: 12px; padding-left: 12px; }
+	.section-count { white-space: nowrap; }
+}
